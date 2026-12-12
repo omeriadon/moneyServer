@@ -49,12 +49,9 @@ struct UserController: RouteCollection {
 
 		guard let user = try await User.query(on: req.db)
 			.filter(\.$email == loginDTO.email.lowercased())
-			.first()
+			.first(),
+			try Bcrypt.verify(loginDTO.password, created: user.passwordHash)
 		else {
-			throw Abort(.unauthorized, reason: "Invalid email or password.")
-		}
-
-		guard try Bcrypt.verify(loginDTO.password, created: user.passwordHash) else {
 			throw Abort(.unauthorized, reason: "Invalid email or password.")
 		}
 

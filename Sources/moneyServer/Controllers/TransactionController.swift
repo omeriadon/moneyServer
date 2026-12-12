@@ -63,9 +63,9 @@ struct TransactionController: RouteCollection {
 		let user = try req.auth.require(User.self)
 		guard let id = req.parameters.get("transactionID", as: UUID.self),
 		      let transaction = try await Transaction.query(on: req.db)
-		      .filter(\.$id == id)
-		      .filter(\.$user.$id == user.requireID())
-		      .first()
+		      	.filter(\.$id == id)
+		      	.filter(\.$user.$id == user.requireID())
+		      	.first()
 		else {
 			throw Abort(.notFound)
 		}
@@ -86,9 +86,9 @@ struct TransactionController: RouteCollection {
 		let user = try req.auth.require(User.self)
 		guard let id = req.parameters.get("transactionID", as: UUID.self),
 		      let transaction = try await Transaction.query(on: req.db)
-		      .filter(\.$id == id)
-		      .filter(\.$user.$id == user.requireID())
-		      .first()
+		      	.filter(\.$id == id)
+		      	.filter(\.$user.$id == user.requireID())
+		      	.first()
 		else {
 			throw Abort(.notFound)
 		}

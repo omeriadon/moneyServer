@@ -66,9 +66,9 @@ struct GoalController: RouteCollection {
 		let user = try req.auth.require(User.self)
 		guard let id = req.parameters.get("goalID", as: UUID.self),
 		      let goal = try await Goal.query(on: req.db)
-		      .filter(\.$id == id)
-		      .filter(\.$user.$id == user.requireID())
-		      .first()
+		      	.filter(\.$id == id)
+		      	.filter(\.$user.$id == user.requireID())
+		      	.first()
 		else {
 			throw Abort(.notFound)
 		}
@@ -90,9 +90,9 @@ struct GoalController: RouteCollection {
 		let user = try req.auth.require(User.self)
 		guard let id = req.parameters.get("goalID", as: UUID.self),
 		      let goal = try await Goal.query(on: req.db)
-		      .filter(\.$id == id)
-		      .filter(\.$user.$id == user.requireID())
-		      .first()
+		      	.filter(\.$id == id)
+		      	.filter(\.$user.$id == user.requireID())
+		      	.first()
 		else {
 			throw Abort(.notFound)
 		}
